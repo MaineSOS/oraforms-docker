@@ -1,4 +1,4 @@
-version: "3.0"
+#version: "3.0"
 
 services:
   #
@@ -80,7 +80,7 @@ services:
       - DOMAIN_HOME=${DC_DOMAIN_BASE}/${DC_DOMAIN_NAME}
       - TZ=EST5EDT
       - PATH=/opt/oracle/user_projects/domains/ClassicDomain/reports/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/java/default/bin:/opt/oracle/oracle_common/common/bin:/opt/oracle/wlserver/common/bin:/opt/oracle/container-scripts:/opt/oracle/bin:/mnt/dba/bin:/mnt/dba/scripts
-      - TNS_ADMIN=/mnt/dba/settings
+      - TNS_ADMIN=${TNS_ADMIN}
       - BMV_REPORTUSER_LOGIN=${BMV_REPORTUSER_LOGIN}
       - CEC_REPORTUSER_LOGIN=${CEC_REPORTUSER_LOGIN}
       - NOTIFY_EMAIL_ADDR=${NOTIFY_EMAIL_ADDR}
@@ -91,18 +91,25 @@ services:
       - /mnt/dba:/mnt/dba:ro
       - /oramounts:/oramounts:ro,shared
       - /reports:/reports:shared
+      - /CECPRD1:/CECPRD1
     network_mode: "host"
     extra_hosts:
       - "CoreDB1-PRD:192.168.46.21"
       - "CoreDB2-PRD:192.168.46.22"
+      - "CoreDB3-PRD:192.168.46.4"
+      - "CoreDB4-PRD:192.168.46.87"
       - "oasprd1-prd:192.168.46.6"
       - "oasprd2-prd:192.168.46.7"
       - "oasprd1-DEV:192.168.100.9"
       - "oasprd2-DEV:192.168.100.10"
       - "CoreDB1-DEV:192.168.100.11"
       - "CoreDB2-DEV:192.168.100.12"
+      - "CoreDB3-DEV:192.168.100.15"
+      - "CoreDB4-DEV:192.168.100.45"
       - "CoreDB1-CEC:${IP_COREDB1_CEC}"
       - "CoreDB2-CEC:${IP_COREDB2_CEC}"
+      - "CoreDB3-CEC:${IP_COREDB3_CEC}"
+      - "CoreDB4-CEC:${IP_COREDB4_CEC}"
       - "oasdev1-dev:192.168.100.6"
       - "oasdev2-dev:192.168.100.7"
 #Developer PC?
