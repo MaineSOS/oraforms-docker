@@ -5,7 +5,7 @@ FROM oraclelinux:7
 
 MAINTAINER Dirk Nachbar <https://dirknachbar.blogspot.com>
 
-ENV JAVA_PKG=jdk-8u371-linux-x64.tar.gz \
+ENV JAVA_PKG=jdk-8u513-linux-x64.tar.gz \
     JAVA_HOME=/usr/java/default
 
 ADD $JAVA_PKG /usr/java/
